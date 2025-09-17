@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Water Treatment Equipment</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root{
+      --accent:#0f6cf2;
+      --muted:#6b7280;
+      --card-bg: #fff;
+      --page-bg:#f6f8fb;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--page-bg);color:#0b1220;}
+    .container{max-width:1200px;margin:40px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    header h1{font-size:20px;margin:0}
+    .hero{background:linear-gradient(90deg,rgba(15,108,242,0.12),rgba(15,108,242,0.04));padding:18px;border-radius:var(--radius);display:flex;gap:12px;align-items:center}
+    .hero .intro{flex:1}
+    .hero p{margin:6px 0;color:var(--muted)}
+    .controls{display:flex;gap:10px;align-items:center}
+    .search{display:flex;align-items:center;padding:8px 12px;background:#fff;border-radius:999px;box-shadow:0 2px 6px rgba(11,18,32,0.06);min-width:220px}
+    .search input{border:0;outline:none;margin-left:8px;font-size:14px}
+    .filter{background:#fff;padding:8px 12px;border-radius:10px;box-shadow:0 2px 6px rgba(11,18,32,0.06)}
+
+    /* grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+    .card{background:var(--card-bg);border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(11,18,32,0.06);display:flex;flex-direction:column;gap:10px;transition:transform .18s,box-shadow .18s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(11,18,32,0.08)}
+    .card .icon{font-size:28px;background:linear-gradient(180deg,rgba(15,108,242,0.12),rgba(15,108,242,0.04));width:56px;height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+    .card h3{margin:0;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .tags{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:#f3f6ff;padding:6px 8px;border-radius:999px;font-size:12px;color:var(--accent)}
+    .no-results{padding:36px;text-align:center;color:var(--muted)}
+
+    /* Utilities */
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:26px;text-align:center;font-size:13px;color:var(--muted)}
+
+    @media(max-width:520px){.hero{flex-direction:column;align-items:flex-start}.controls{width:100%}.search{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Water Treatment Equipment</h1>
+      <div class="small">Clean solutions • Industrial & municipal</div>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        <strong>Complete range of water & wastewater treatment equipment</strong>
+        <p>Search, filter and explore detailed equipment used in RO, desalination, ETP, STP and more.</p>
+      </div>
+      <div class="controls">
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="search" placeholder="Search equipment (e.g., RO, Clarifier)" />
+        </div>
+        <div class="filter">
+          <label for="type">Category:</label>
+          <select id="type">
+            <option value="all">All</option>
+            <option value="water">Water Treatment</option>
+            <option value="wastewater">Wastewater / ETP / STP</option>
+            <option value="mechanical">Mechanical / Hydraulic</option>
+            <option value="chemical">Chemical / Disinfection</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="grid" class="grid" aria-live="polite">
+      <!-- Cards populated by JS -->
+    </div>
+
+    <div id="noResults" class="no-results" style="display:none">No matching equipment found.</div>
+
+    <section id="industries" style="margin-top:32px">
+      <h2 style="margin:0 0 10px 0;font-size:18px">Industries We Serve</h2>
+      <p class="small">Everest Water Solutions is trusted by diverse industries for delivering high-quality and sustainable water and wastewater treatment solutions. From raw water purification to advanced wastewater recycling, our systems are designed to meet the unique challenges of every sector.</p>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><h3>Chemical Industries</h3><p class="small">Treatment systems for raw/process/boiler/cooling water, chemical recovery and recycling.</p></div>
+        <div class="card"><h3>Drinking Water</h3><p class="small">End-to-end solutions for bottled water, hotels, resorts, municipalities, and commercial facilities.</p></div>
+        <div class="card"><h3>Brewery &amp; Distillery</h3><p class="small">Raw water treatment, boiler conditioning, DM plants, effluent & bottle water recovery.</p></div>
+        <div class="card"><h3>Municipalities &amp; Government</h3><p class="small">Sewage treatment, fluoride/iron removal, and large-scale purification plants.</p></div>
+        <div class="card"><h3>Power Plants</h3><p class="small">DM plants, boiler feed, cooling tower treatment, condensate polishing, ZLD systems.</p></div>
+        <div class="card"><h3>Steel Industry</h3><p class="small">Softening, boiler feed treatment, wastewater recycling, salt recovery and color removal.</p></div>
+        <div class="card"><h3>Food &amp; Beverage</h3><p class="small">Hygienic water solutions for process water, sterilization, clarification and recycling.</p></div>
+        <div class="card"><h3>IT Parks &amp; Commercial</h3><p class="small">Customized sewage, drinking water and laundry water solutions for large facilities.</p></div>
+        <div class="card"><h3>Automobile Industry</h3><p class="small">Paint shop effluent treatment, oil-water separation and process water systems.</p></div>
+        <div class="card"><h3>Semiconductor</h3><p class="small">High-purity &amp; ultra-pure water systems with wastewater recycling solutions.</p></div>
+        <div class="card"><h3>Textile &amp; Tannery</h3><p class="small">Process water, softening, wastewater recycling and salt recovery systems.</p></div>
+        <div class="card"><h3>Pharmaceutical</h3><p class="small">Critical water solutions including ultra-pure and hemo-dialysis grade water systems.</p></div>
+      </div>
+
+    </section>
+
+    <footer>Tip: click a card to copy the equipment name for use in brochures or enquiries.</footer>
+  </div>
+
+  <script>
+    const equipments = [
+      {name:'Reverse Osmosis (RO) Plants', cat:'water', icon:'fa-droplet', desc:'High-rejection membrane systems for producing potable & process water.'},
+      {name:'Sea Water Desalination Plants', cat:'water', icon:'fa-water', desc:'Large-scale desalination using RO for seawater feed.'},
+      {name:'Media Filters', cat:'mechanical', icon:'fa-filter', desc:'Multimedia filtration for suspended solids removal.'},
+      {name:'Softeners', cat:'chemical', icon:'fa-waves', desc:'Ion-exchange softeners for hardness removal.'},
+      {name:'Demineralization (DM) Plants', cat:'water', icon:'fa-droplet-slash', desc:'Mixed bed / ion-exchange for low TDS water.'},
+      {name:'Iron Removal Systems', cat:'mechanical', icon:'fa-magnet', desc:'Oxidation & filtration to remove iron and manganese.'},
+      {name:'Ultra Filtration Systems', cat:'water', icon:'fa-wifi', desc:'Membrane filtration for colloids & bacteria.'},
+      {name:'Chlorinators', cat:'chemical', icon:'fa-vial', desc:'Chemical dosing systems for chlorination.'},
+      {name:'Automatic pH Controllers', cat:'chemical', icon:'fa-balance-scale', desc:'pH monitoring and dosing automation.'},
+      {name:'Ozone Generators', cat:'chemical', icon:'fa-bolt', desc:'Advanced oxidation for disinfection & odor control.'},
+      {name:'UV Systems', cat:'chemical', icon:'fa-sun', desc:'Ultraviolet disinfection for pathogen control.'},
+      {name:'Effluent Treatment Plants (ETP)', cat:'wastewater', icon:'fa-industry', desc:'Treatment trains for industrial effluent.'},
+      {name:'Sewage Treatment Plants (STP)', cat:'wastewater', icon:'fa-house-flood-water', desc:'Municipal & decentralized sewage treatment.'},
+      {name:'Bar Screens', cat:'mechanical', icon:'fa-bars', desc:'Coarse screening equipment for solids removal.'},
+      {name:'Fixed Type Slow-Speed Surface Aerators', cat:'mechanical', icon:'fa-wind', desc:'Aeration for biological treatment basins.'},
+      {name:'Oil Skimmer Mechanisms', cat:'mechanical', icon:'fa-oil-can', desc:'Remove floating oil & grease from surfaces.'},
+      {name:'Clarifiers', cat:'mechanical', icon:'fa-circle-notch', desc:'Primary & secondary settling tanks.'},
+      {name:'Clariflocculators', cat:'mechanical', icon:'fa-water-rise', desc:'Combined clarifier and flocculation units.'},
+      {name:'Flash Mixers', cat:'chemical', icon:'fa-flask', desc:'Rapid mixing for coagulant addition.'},
+      {name:'Agitators', cat:'mechanical', icon:'fa-cog', desc:'Mechanical mixing for tanks & reactors.'},
+      {name:'Flocculators', cat:'mechanical', icon:'fa-layer-group', desc:'Slow mixing basins for floc formation.'},
+      {name:'Lamella Clarifiers', cat:'mechanical', icon:'fa-boxes-stacked', desc:'Compact plate settlers for clarification.'},
+      {name:'Tube Settlers', cat:'mechanical', icon:'fa-th-large', desc:'Modular settlers to improve solids settling.'},
+      {name:'Air Diffusers', cat:'mechanical', icon:'fa-cloud', desc:'Fine/Coarse bubble diffusers for aeration.'},
+      {name:'Air Blowers', cat:'mechanical', icon:'fa-fan', desc:'Roots / centrifugal blowers for aeration systems.'}
+    ];
+
+    const grid = document.getElementById('grid');
+    const noResults = document.getElementById('noResults');
+    const searchInput = document.getElementById('search');
+    const typeSelect = document.getElementById('type');
+
+    function render(list){
+      grid.innerHTML='';
+      if(!list.length){noResults.style.display='block';return} else {noResults.style.display='none'}
+      list.forEach(eq=>{
+        const card = document.createElement('article');
+        card.className='card';
+        card.innerHTML = `
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon"><i class="fa-solid ${eq.icon}"></i></div>
+            <div>
+              <h3>${eq.name}</h3>
+              <p class="small">${eq.desc}</p>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">${eq.cat}</span><span class="tag">${eq.name.split(' ')[0]}</span></div>
+        `;
+
+        // click to copy name
+        card.addEventListener('click',()=>{
+          navigator.clipboard?.writeText(eq.name).then(()=>{
+            const old = card.innerHTML;
+            card.style.transition='background .12s';
+            card.style.background='#f0fbff';
+            setTimeout(()=>{card.style.background='';},300);
+            alert(`Copied: ${eq.name}`);
+          }).catch(()=>{
+            alert('Copy failed — please select and copy the name manually.');
+          })
+        });
+
+        grid.appendChild(card);
+      })
+    }
+
+    function filterAndRender(){
+      const q = searchInput.value.trim().toLowerCase();
+      const sel = typeSelect.value;
+      const filtered = equipments.filter(e=>{
+        const inCat = sel==='all' || (sel==='water' && e.cat==='water') || (sel==='wastewater' && e.cat==='wastewater') || (sel==='mechanical' && e.cat==='mechanical') || (sel==='chemical' && e.cat==='chemical');
+        const inText = e.name.toLowerCase().includes(q) || e.desc.toLowerCase().includes(q);
+        return inCat && (q?inText:true);
+      });
+      render(filtered);
+    }
+
+    searchInput.addEventListener('input',filterAndRender);
+    typeSelect.addEventListener('change',filterAndRender);
+
+    // initial
+    render(equipments);
+  </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquaculture Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<style>
+    :root {
+    --primary-blue: #007bff;
+    --light-blue: #e6f7ff;
+    --text-color: #333;
+    --dark-blue: #0056b3;
+    --gray-bg: #f0f2f5;
+    --shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+    color: var(--text-color);
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #666;
+    font-weight: 400;
+    font-size: 16px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-links li a.active {
+    background-color: var(--primary-blue);
+    color: #fff;
+    font-weight: 600;
+}
+
+.nav-links li a:hover:not(.active) {
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+}
+
+/* Gallery Container and Settings Button */
+.gallery-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.settings-btn {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    background-color: var(--primary-blue);
+    color: #fff;
+    border: none;
+    border-radius: 0 5px 5px 0;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.settings-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Gallery Grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease-in-out;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+/* Specific item styles */
+.special-item .special-overlay {
+    background: rgba(0, 123, 255, 0.7);
+    opacity: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+}
+
+.special-overlay .overlay-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.special-overlay .fas {
+    font-size: 40px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.special-overlay h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.special-overlay p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.8;
+}
+</style>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#" class="active">All Works</a></li>
+            <li><a href="#">Aquarium</a></li>
+            <li><a href="#">Feeding</a></li>
+            <li><a href="#">Hatchery</a></li>
+            <li><a href="#">Material</a></li>
+        </ul>
+    </nav>
+
+    <div class="gallery-container">
+        <button class="settings-btn">
+            <i class="fas fa-cog"></i>
+        </button>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300.png?text=Fish+Farming" alt="Fish Farm">
+                <div class="overlay"></div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300.png?text=Marine+Life" alt="Marine Life">
+                <div class="overlay"></div>
+            </div>
+            
+            <div class="gallery-item special-item">
+                <img src="https://via.placeholder.com/400x300.png?text=Fish+Storage" alt="Fish Storage">
+                <div class="overlay special-overlay">
+                    <div class="overlay-content">
+                        <i class="fas fa-plus"></i>
+                        <h3>Fish Storage</h3>
+                        <p>Catfish, Feeding</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300.png?text=Underwater+View" alt="Underwater View">
+                <div class="overlay"></div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300.png?text=Hatchery+System" alt="Hatchery System">
+                <div class="overlay"></div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300.png?text=Fish+Shoal" alt="Fish Shoal">
+                <div class="overlay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+    const navLinks = document.querySelectorAll('.nav-links li a');
+
+    // Add click event listener to each navigation link
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            // Prevent default link behavior
+            e.preventDefault();
+
+            // Remove 'active' class from all links
+            navLinks.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Add 'active' class to the clicked link
+            e.target.classList.add('active');
+            
+            // You can add logic here to filter gallery items based on the link clicked
+            // For example:
+            // const category = e.target.textContent.toLowerCase();
+            // filterGallery(category);
+        });
+    });
+
+    // Simple hover effect for gallery items (can also be done with CSS)
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    galleryItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            item.style.transform = 'scale(1.02)';
+            item.style.boxShadow = '0 8px 12px rgba(0,0,0,0.2)';
+        });
+
+        item.addEventListener('mouseleave', () => {
+            item.style.transform = 'scale(1)';
+            item.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+        });
+    });
+});
+    </script>
+</body>
+</html>
